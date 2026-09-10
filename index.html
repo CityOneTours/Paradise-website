@@ -224,7 +224,7 @@
         }
 
         /* ============================================================
-   HERO CAROUSEL
+   HERO CAROUSEL (Umrah / Hajj focused)
 ============================================================ */
         .hero {
             position: relative;
@@ -252,24 +252,23 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(0, 0, 0, .65) 0%, rgba(0, 70, 138, .3) 60%, rgba(0, 0, 0, .4) 100%);
+            background: linear-gradient(135deg, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, .55) 100%);
             z-index: 1;
         }
 
+        /* Slide 1 - Economy Umrah */
         .hero-slide-1 {
-            background-image: url('https://images.unsplash.com/photo-1708996083115-b7588c8a3377?q=80&w=1100&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+            background-image: url('https://images.unsplash.com/photo-1693590614566-1d3ea9ef32f7?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
         }
 
+        /* Slide 2 - Deluxe Umrah */
         .hero-slide-2 {
-            background-image: url('https://images.unsplash.com/photo-1592364395653-83e648b20cc2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+            background-image: url('https://images.unsplash.com/photo-1553755088-ef1973c7b4a1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
         }
 
+        /* Slide 3 - Hajj 2027 */
         .hero-slide-3 {
-            background-image: url('https://images.unsplash.com/photo-1599832443368-6758aad8547f?q=80&w=1333&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
-        }
-
-        .hero-slide-4 {
-            background-image: url('https://images.unsplash.com/photo-1764645859246-8c6db98330a7?q=80&w=1211&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+            background-image: url('https://images.unsplash.com/photo-1720195899208-d5555176d1d9?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
         }
 
         .hero-content {
@@ -310,6 +309,7 @@
             margin-bottom: 20px;
             text-shadow: 0 4px 30px rgba(0, 0, 0, .4);
             animation: fadeSlideDown .6s .35s both;
+            transition: opacity .3s ease;
         }
 
         .hero-title span {
@@ -321,8 +321,55 @@
             color: rgba(255, 255, 255, .88);
             max-width: 620px;
             line-height: 1.7;
-            margin-bottom: 40px;
+            margin-bottom: 28px;
             animation: fadeSlideDown .6s .5s both;
+            transition: opacity .3s ease;
+        }
+
+        /* Package price card shown on each hero slide */
+        .hero-price-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, .1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(198, 159, 74, .5);
+            border-radius: 50px;
+            padding: 10px 12px 10px 24px;
+            margin-bottom: 34px;
+            animation: fadeSlideDown .6s .55s both;
+            transition: opacity .3s ease;
+        }
+
+        .hero-price-card .hero-price-label {
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .8);
+            letter-spacing: .5px;
+        }
+
+        .hero-price-card .hero-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .hero-price-card .hero-price span {
+            font-size: .75rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, .7);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .hero-price-card .hero-price-pill {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 25px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .hero-btns {
@@ -1391,6 +1438,13 @@
                 align-items: center
             }
 
+            .hero-price-card {
+                flex-direction: column;
+                gap: 6px;
+                padding: 16px 22px;
+                text-align: center;
+            }
+
             .holy-banner-inner {
                 grid-template-columns: 1fr
             }
@@ -1491,7 +1545,31 @@
 </head>
 
 <body>
+<!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919173745163" target="_blank" rel="noopener noreferrer" style="
+     position: fixed;
+     right: 20px;
+     bottom: 20px;
+     width: 58px;
+     height: 58px;
+     background: #25D366;
+     color: #ffffff;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     text-decoration: none;
+     font-size: 30px;
+     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+     z-index: 99999;
+     transition: all 0.3s ease;
+   " aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp">
 
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+    <!-- End WhatsApp Floating Button -->
+    
     <!-- ===== NAVBAR ===== -->
     <nav id="navbar">
         <div class="nav-logo" onclick="showPage('home')">
@@ -1578,29 +1656,31 @@
 ================================================================ -->
     <div id="page-home" class="page active">
 
-        <!-- HERO CAROUSEL -->
+        <!-- HERO CAROUSEL: Umrah Economy / Umrah Deluxe / Hajj 2027 -->
         <div class="hero">
             <div class="hero-slides" id="heroSlides">
                 <div class="hero-slide hero-slide-1"></div>
                 <div class="hero-slide hero-slide-2"></div>
                 <div class="hero-slide hero-slide-3"></div>
-                <div class="hero-slide hero-slide-4"></div>
             </div>
             <div class="hero-content">
-                <div class="hero-badge"><i class="fas fa-star"></i> Trusted Since 2005</div>
-                <h1 class="hero-title">Discover the World<br>with <span>world Travels</span></h1>
-                <p class="hero-sub">Explore breathtaking destinations, create unforgettable memories, and experience
-                    seamless
-                    journeys with expert travel planning tailored just for you.</p>
+                <div class="hero-badge"><i class="fas fa-kaaba"></i> Trusted Since 2005</div>
+                <h1 class="hero-title" id="heroTitle">Economy <span>Umrah Package</span></h1>
+                <p class="hero-sub" id="heroSub">19–20 Days | Return airfare, hotel stay, visa, daily meals, ziyarat &
+                    AC transport with an experienced Umrah Rehbar.</p>
+                <div class="hero-price-card" id="heroPriceCard">
+                    <span class="hero-price-label">Starting from</span>
+                    <span class="hero-price" id="heroPrice">₹90,000 <span>/ Person</span></span>
+                    <span class="hero-price-pill" id="heroPill">Umrah</span>
+                </div>
                 <div class="hero-btns">
-                    <button class="btn-primary" onclick="window.location.href='packages.html'">
-                        <i class="fas fa-compass"></i>
-                        &nbsp;Explore Packages
+                    <button class="btn-primary" id="heroCta" onclick="window.location.href='umrah.html'">
+                        <i class="fas fa-kaaba"></i>
+                        &nbsp;View Package
                     </button>
-
-                    <button class="btn-secondary" onclick="window.location.href='offers.html'">
-                        <i class="fas fa-tag"></i>
-                        &nbsp;View Offers
+                    <button class="btn-secondary" onclick="window.location.href='contact.html'">
+                        <i class="fas fa-phone"></i>
+                        &nbsp;Enquire Now
                     </button>
                 </div>
             </div>
@@ -1662,6 +1742,7 @@
                 </div>
             </div>
         </section>
+
         <!-- DESTINATIONS -->
         <section>
             <div class="section-header center reveal">
@@ -1820,23 +1901,22 @@
                 </div>
                 <div class="pkg-card reveal delay-3">
                     <div class="pkg-img">
-                        <img src="https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                            alt="Bali Tour">
-                        <span class="pkg-badge">Trending</span>
+                        <img src="https://images.unsplash.com/photo-1554794470-42d3cd193ecc?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="Hajj Package">
+                        <span class="pkg-badge hajj">Hajj</span>
                     </div>
                     <div class="pkg-body">
-                        <h3>Bali With Ubud</h3>
+                        <h3>Hajj 2027 Registration</h3>
                         <div class="pkg-meta">
-                            <span><i class="fas fa-clock"></i> 5 Days / 4 Nights</span>
-                            <span><i class="fas fa-users"></i> 2-12 Persons</span>
-                            <span><i class="fas fa-star" style="color:var(--gold)"></i> 4.8 (96)</span>
+                            <span><i class="fas fa-clock"></i> Season 2027</span>
+                            <span><i class="fas fa-users"></i> Limited Seats</span>
+                            <span><i class="fas fa-star" style="color:var(--gold)"></i> Now Open</span>
                         </div>
-                        <p class="pkg-desc">Lush rice terraces, ancient temples, vibrant nightlife, and pristine beaches
-                            — Bali has
-                            it all waiting for you.</p>
+                        <p class="pkg-desc">Pre-register for the sacred Hajj pilgrimage 2027 with guided support,
+                            accommodation near Haram, and experienced scholars throughout the journey.</p>
                         <div class="pkg-footer">
-                            <div class="pkg-price">₹ 32,160 <span>/ person</span></div>
-                            <button class="btn-book" onclick="window.location.href='contact.html'">Book Now</button>
+                            <div class="pkg-price">Enquire Now</div>
+                            <button class="btn-book" onclick="window.location.href='hajj.html'">Enquire</button>
                         </div>
                     </div>
                 </div>
@@ -2103,9 +2183,60 @@
             document.getElementById('mobileMenu').classList.remove('open');
         }
 
+        // ---- HERO CAROUSEL: Umrah / Hajj package data ----
+        const heroPackages = [
+            {
+                title: 'Economy <span>Umrah Package</span>',
+                sub: '19–20 Days | Return airfare, hotel stay, visa, daily meals, ziyarat & AC transport with an experienced Umrah Rehbar.',
+                price: '₹90,000 <span>/ Person</span>',
+                pill: 'Umrah',
+                cta: 'View Package',
+                link: 'umrah.html'
+            },
+            {
+                title: 'Deluxe <span>Umrah Package</span>',
+                sub: '19–20 Days | Premium hotel stay close to Haram, private transfers, guided ziyarat and full board meals.',
+                price: '₹1,10,000 <span>/ Person</span>',
+                pill: 'Umrah',
+                cta: 'View Package',
+                link: 'umrah.html'
+            },
+            {
+                title: 'Hajj <span>2027 Registration</span>',
+                sub: 'Now accepting enquiries and pre-registration for the sacred Hajj pilgrimage 2027. Limited seats available.',
+                price: 'Enquire for Pricing',
+                pill: 'Hajj',
+                cta: 'Enquire Now',
+                link: 'hajj.html'
+            }
+        ];
+
+        function updateHeroContent(index) {
+            const pkg = heroPackages[index];
+            const titleEl = document.getElementById('heroTitle');
+            const subEl = document.getElementById('heroSub');
+            const priceEl = document.getElementById('heroPrice');
+            const pillEl = document.getElementById('heroPill');
+            const ctaEl = document.getElementById('heroCta');
+            const cardEl = document.getElementById('heroPriceCard');
+
+            [titleEl, subEl, cardEl].forEach(el => el.style.opacity = 0);
+
+            setTimeout(() => {
+                titleEl.innerHTML = pkg.title;
+                subEl.textContent = pkg.sub;
+                priceEl.innerHTML = pkg.price;
+                pillEl.textContent = pkg.pill;
+                ctaEl.innerHTML = `<i class="fas fa-kaaba"></i>&nbsp;${pkg.cta}`;
+                ctaEl.onclick = () => window.location.href = pkg.link;
+
+                [titleEl, subEl, cardEl].forEach(el => el.style.opacity = 1);
+            }, 250);
+        }
+
         // ---- CAROUSEL ----
         let currentSlide = 0;
-        const totalSlides = 4;
+        const totalSlides = heroPackages.length;
         let carouselTimer;
 
         function buildDots() {
@@ -2122,6 +2253,7 @@
             currentSlide = (n + totalSlides) % totalSlides;
             document.getElementById('heroSlides').style.transform = `translateX(-${currentSlide * 100}%)`;
             document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            updateHeroContent(currentSlide);
         }
 
         function changeSlide(dir) {
